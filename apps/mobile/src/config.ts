@@ -1,4 +1,5 @@
 import Constants from 'expo-constants';
+import { Platform } from 'react-native';
 
 const API_PORT = 3000;
 
@@ -11,7 +12,21 @@ function devServerHost(): string | undefined {
   return host;
 }
 
+function isLocalhost(url: string): boolean {
+  return /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(url);
+}
+
+function resolveApiUrl(): string {
+  const configured = process.env.EXPO_PUBLIC_API_URL;
+  const host = devServerHost();
+  const fromDevServer = host ? `http://${host}:${API_PORT}` : undefined;
+
+  // On a phone, localhost is the phone itself, never your computer.
+  if (configured && !(Platform.OS !== 'web' && isLocalhost(configured) && fromDevServer)) {
+    return configured;
+  }
+  return fromDevServer ?? `http://localhost:${API_PORT}`;
+}
+
 // EXPO_PUBLIC_API_URL in apps/mobile/.env overrides the automatic address.
-const host = devServerHost();
-export const API_URL =
-  process.env.EXPO_PUBLIC_API_URL ?? (host ? `http://${host}:${API_PORT}` : `http://localhost:${API_PORT}`);
+export const API_URL = resolveApiUrl();
