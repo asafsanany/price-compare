@@ -28,8 +28,9 @@ npm run dev:api      # NestJS on http://localhost:3000 (GET /health)
 npm run dev:mobile   # Expo dev server; open in Expo Go, or press a / i / w
 ```
 
-The app calls the API at `EXPO_PUBLIC_API_URL` (default `http://localhost:3000`). On a phone, copy
-`apps/mobile/.env.example` to `apps/mobile/.env` and set it to your computer's LAN IP.
+In development the app calls the API on the computer running the Expo dev server, port 3000
+(the address is shown on the home screen). Phone and computer must be on the same Wi-Fi.
+To point it elsewhere, set `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` and restart with `npx expo start -c`.
 
 ## Checks
 

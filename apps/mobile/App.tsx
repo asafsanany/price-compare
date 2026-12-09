@@ -21,6 +21,7 @@ export default function App() {
       <Text>
         API: {health ? `${health.status} (${health.service})` : error ? `unreachable — ${error}` : 'checking…'}
       </Text>
+      <Text style={styles.hint}>{API_URL}</Text>
       <StatusBar style="auto" />
     </View>
   );
@@ -33,6 +34,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
+  },
+  hint: {
+    color: '#888',
+    fontSize: 12,
   },
   title: {
     fontSize: 24,

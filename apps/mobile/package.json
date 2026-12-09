@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@price-compare/shared": "*",
     "expo": "~58.1.2",
+    "expo-constants": "~58.0.16",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
-    "react-native": "0.88.2",
-    "@price-compare/shared": "*"
+    "react-native": "0.88.2"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
