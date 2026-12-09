@@ -1,0 +1,20 @@
+{
+  "name": "price-compare",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "postinstall": "npm run build -w @price-compare/shared",
+    "dev:api": "npm run start:dev -w @price-compare/api",
+    "dev:mobile": "npm run start -w @price-compare/mobile",
+    "build": "npm run build -w @price-compare/shared && npm run build -w @price-compare/api",
+    "test": "npm test -w @price-compare/api",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=22",
+    "npm": ">=11"
+  }
+}
