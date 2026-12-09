@@ -28,9 +28,13 @@ npm run dev:api      # NestJS on http://localhost:3000 (GET /health)
 npm run dev:mobile   # Expo dev server; open in Expo Go, or press a / i / w
 ```
 
-In development the app calls the API on the computer running the Expo dev server, port 3000
-(the address is shown on the home screen). Phone and computer must be on the same Wi-Fi.
-To point it elsewhere, set `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` and restart with `npx expo start -c`.
+Keep both running. In development the app reaches the API through the Expo dev server: `metro.config.js`
+forwards `/api/*` to `http://127.0.0.1:3000` (override with `API_PROXY_TARGET`). If the phone can load the
+app, it can reach the API, on Wi-Fi or with `npx expo start --tunnel`; no other port needs to be open.
+The address in use is shown on the home screen.
+
+To call an API directly (and for release builds), set `EXPO_PUBLIC_API_URL` in `apps/mobile/.env`, then
+restart with `npx expo start -c`.
 
 ## Checks
 
